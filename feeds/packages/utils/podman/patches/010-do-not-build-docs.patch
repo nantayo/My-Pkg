@@ -1,0 +1,22 @@
+diff --git a/Makefile b/Makefile
+index 60d14ce..95debf5 100644
+--- a/Makefile
++++ b/Makefile
+@@ -231,7 +231,7 @@ GVPROXY_VERSION=$(shell $(GO) list -m -f '{{.Version}}' github.com/containers/gv
+ default: all
+ 
+ .PHONY: all
+-all: binaries docs
++all: binaries
+ 
+ .PHONY: binaries
+ binaries: ## Build all platform-appropriate binaries
+@@ -900,7 +900,7 @@ rpm-install: package  ## Install RPM packages
+ 	/usr/bin/podman info  # will catch a broken conmon
+ 
+ .PHONY: install
+-install: install.bin install.remote install.man install.systemd  ## Install all binaries, man pages, and systemd units
++install: install.bin install.remote install.systemd  ## Install all binaries, man pages, and systemd units
+ 
+ .PHONY: install.remote
+ install.remote:

@@ -1,0 +1,22 @@
+diff --git a/dae/Makefile b/dae/Makefile
+index 5b34606..98b3a02 100644
+--- a/dae/Makefile
++++ b/dae/Makefile
+@@ -37,2 +37,3 @@ PKG_LICENSE:=AGPL-3.0-only
+ PKG_LICENSE_FILES:=LICENSE
++PKG_BUILD_DEPENDS:=golang1.27/host
+ PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
+@@ -113,2 +114,7 @@ define Package/dae/postinst
+ #!/bin/sh
++root="$${IPKG_INSTROOT}/etc/crontabs/root"
++if ! grep -q "/usr/share/dae/dae.uc" "$$root" 2>/dev/null; then
++	[ -z "$$(tail -c 1 "$$root" 2>/dev/null)" ] || echo >> "$$root"
++	echo "0 6 * * * /usr/share/dae/dae.uc" >> "$$root"
++fi
+ [ -z "$${IPKG_INSTROOT}" ] || exit 0
+@@ -138,2 +144,5 @@ define Package/dae/install
+ 	$(LN) ../v2ray/geosite.dat $(1)/usr/share/dae/geosite.dat
++	$(INSTALL_DIR) $(1)/lib/upgrade/keep.d
++	echo /etc/dae > $(1)/lib/upgrade/keep.d/dae
++	$(INSTALL_BIN) $(PKG_DIR)/files/dae.uc $(1)/usr/share/dae/dae.uc
+ endef
